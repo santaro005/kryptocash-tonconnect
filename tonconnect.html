@@ -82,14 +82,17 @@
 
             tonConnectUI.onStatusChange(wallet => {
                 if (wallet) {
-                    statusElement.textContent = "WALLET VERBUNDEN";
+    window.kryptoCashTonAddress = wallet.account.address;
 
-                    addressElement.textContent =
-                        "TON-Adresse: " + wallet.account.address;
-                } else {
-                    statusElement.textContent = "KEIN WALLET VERBUNDEN";
-                    addressElement.textContent = "";
-                }
+    statusElement.textContent = "WALLET VERBUNDEN";
+    addressElement.textContent =
+        "TON-Adresse: " + wallet.account.address;
+} else {
+    window.kryptoCashTonAddress = "";
+
+    statusElement.textContent = "KEIN WALLET VERBUNDEN";
+    addressElement.textContent = "";
+}
             });
 
         } catch (error) {
