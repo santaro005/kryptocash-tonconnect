@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KryptoCash TON Connect</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #080d0a;
+            color: #00ff66;
+            font-family: monospace;
+        }
+
+        h2 {
+            color: #ff9900;
+            font-size: 18px;
+        }
+
+        .panel {
+            border: 1px solid #00aa44;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+            background: #101a13;
+        }
+
+        #ton-connect {
+            margin: 20px 0;
+        }
+
+        #status {
+            margin-top: 20px;
+            color: #00ff66;
+            overflow-wrap: anywhere;
+        }
+
+        #address {
+            margin-top: 12px;
+            color: #ffffff;
+            overflow-wrap: anywhere;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>KRYPTOCASH · TON CONNECT</h2>
+
+    <div class="panel">
+        <div>WALLET-VERBINDUNG</div>
+
+        <div id="ton-connect"></div>
+
+        <div id="status">
+            TON Connect wird geladen ...
+        </div>
+
+        <div id="address"></div>
+    </div>
+
+    <script src="https://unpkg.com/@tonconnect/ui@6.1.0/dist/tonconnect-ui.min.js"></script>
+
+    <script>
+        const statusElement = document.getElementById("status");
+        const addressElement = document.getElementById("address");
+
+        try {
+            if (!window.TON_CONNECT_UI) {
+                throw new Error("TON Connect SDK nicht geladen");
+            }
+
+            const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+                manifestUrl:
+                    "https://santaro005.github.io/kryptocash-tonconnect/tonconnect-manifest.json",
+                buttonRootId: "ton-connect"
+            });
+
+            tonConnectUI.onStatusChange(wallet => {
+                if (wallet) {
+                    statusElement.textContent = "WALLET VERBUNDEN";
+
+                    addressElement.textContent =
+                        "TON-Adresse: " + wallet.account.address;
+                } else {
+                    statusElement.textContent = "KEIN WALLET VERBUNDEN";
+                    addressElement.textContent = "";
+                }
+            });
+
+        } catch (error) {
+            statusElement.textContent =
+                "FEHLER: " + error.message;
+        }
+    </script>
+
+</body>
+</html>
